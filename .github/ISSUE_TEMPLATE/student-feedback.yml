@@ -1,0 +1,30 @@
+name: Huddle v0.1 feedback
+description: Share one thing that worked or got in your way.
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** A sentence is enough. Leave out names, coursework, private links, chat transcripts, screenshots and keys.
+        For security concerns, follow SECURITY.md instead.
+  - type: textarea
+    id: experience
+    attributes:
+      label: What happened when you tried Huddle?
+      description: What helped, or what did you have to explain twice?
+      placeholder: My teammate found my notes, but I still had to explain which quote to use.
+    validations:
+      required: true
+  - type: dropdown
+    id: route
+    attributes:
+      label: How did you try it?
+      options:
+        - With a connected AI app
+        - Without AI
+        - I explored the example
+        - I couldn't get started
+  - type: input
+    id: change
+    attributes:
+      label: What one change would help your next group project?

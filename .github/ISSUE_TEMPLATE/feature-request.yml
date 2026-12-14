@@ -1,0 +1,25 @@
+name: Feature request
+description: Tell us about a group project problem you want Huddle to solve.
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Use fictional details. Leave out names, coursework, private links, chat transcripts and keys.
+        For security concerns, follow SECURITY.md instead.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Where did your group get stuck?
+      description: Describe one moment in a project. What was each person trying to do?
+      placeholder: We were preparing slides when a teammate corrected a quote. Two of us kept using the old version.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would make that easier next time?
+      description: A specific outcome is enough. You can also share how you handle it today.
+      placeholder: We want to see which slides still use the old quote.
+    validations:
+      required: true

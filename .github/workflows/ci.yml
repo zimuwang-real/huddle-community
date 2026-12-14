@@ -1,0 +1,82 @@
+# Typecheck, database and connector tests, and a production build on every
+# push to main and every pull request. Tests run against a throwaway
+# PostgreSQL service, never the shared Supabase project.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        # Use PostgreSQL 17.
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      # tests/global-setup.ts creates and drops huddle_test through this admin connection.
+      TEST_ADMIN_URL: postgresql://postgres:postgres@localhost:5432/postgres
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+        env:
+          # Placeholders: the build reads no secrets, and pages read these only at request time.
+          SITE_URL: https://huddle.test
+          NEXT_PUBLIC_SUPABASE_URL: https://auth.huddle.test
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+
+      # Smoke flows in a real browser, in test mode (fake Google sign-in and Drive),
+      # against the build above and a throwaway database on the same PostgreSQL service.
+      - name: Install the test browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Smoke flows (browser)
+        run: npm run e2e
+
+      - name: Keep the browser report when smoke flows fail
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

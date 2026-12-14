@@ -1,0 +1,17 @@
+.control { display: inline-flex; align-items: center; }
+.control button { gap: 5px; font-size: 12.5px; padding: 4px 7px; }
+.dialog {
+  width: min(380px, calc(100% - 32px));
+  color: var(--ink);
+  background: var(--paper);
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.dialog::backdrop { background: rgb(15 20 40 / 38%); }
+.dialog h2 { margin: 0; font-size: 18px; }
+.live { display: inline-flex; gap: 8px; align-items: center; color: var(--red); }
+.live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.preview { overflow-wrap: anywhere; max-height: 25vh; overflow-y: auto; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; justify-content: flex-end; }

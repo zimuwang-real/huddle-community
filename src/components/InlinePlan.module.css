@@ -1,0 +1,21 @@
+.read { cursor: text; }
+.read :global(.embed) { cursor: auto; }
+.form { padding: 0 20px; }
+.form :global(.toolbar) { margin: 0 -20px; padding: 8px 12px; }
+.form :global(.ProseMirror) { padding: 8px; }
+.form :global(.ProseMirror) > :first-child { margin-top: 12px; }
+.footer {
+  position: sticky;
+  bottom: 0;
+  margin: 0 -20px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.actions input { flex: 1 0 min(100%, 175px); min-width: 0; }
+@media (max-width: 520px) {
+  .form :global(.ProseMirror) { padding: 8px 0; }
+  .form :global(.toolbar) { flex-wrap: nowrap; overflow-x: auto; }
+  .actions input { font-size: 16px; }
+}
