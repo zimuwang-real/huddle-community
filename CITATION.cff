@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite both creators when referencing Huddle."
+title: "Huddle"
+type: software
+authors:
+  - given-names: "Zimu"
+    family-names: "Wang"
+  - given-names: "Jingjing"
+    family-names: "Zhang"
+repository-code: "https://github.com/zimuwang-real/huddle-community"
+license: MIT

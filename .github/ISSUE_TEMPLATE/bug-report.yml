@@ -1,0 +1,41 @@
+name: Bug report
+description: Help us reproduce something that went wrong.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Use fictional details. Leave out names, coursework, private links, chat transcripts, logs and keys.
+        If you suspect a security or privacy issue, follow SECURITY.md instead.
+  - type: input
+    id: release
+    attributes:
+      label: Which Huddle release and setup did you use?
+      description: Check the footer for the version. If unsure, say where you used Huddle.
+      placeholder: v0.1 on the hosted website
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: What device and browser or AI app did you use?
+      placeholder: iPhone with Safari
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: List the steps from a fresh project. Mention which teammate took each step.
+      placeholder: |
+        1. One teammate shares a finding.
+        2. Another opens it from their task.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you expect and what happened instead?
+      description: Include how often it happens if you know.
+    validations:
+      required: true
